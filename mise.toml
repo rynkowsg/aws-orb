@@ -10,6 +10,7 @@ java = "core:java"
 mise = "aqua:jdx/mise"
 shellcheck = "aqua:koalaman/shellcheck"
 shfmt = "aqua:mvdan/sh"
+sosh = "http:sosh"
 yamlfmt = "aqua:google/yamlfmt"
 
 [tools]
@@ -40,6 +41,17 @@ shellcheck = "0.11.0"
 # changelog: https://github.com/mvdan/sh/blob/master/CHANGELOG.md
 # The tool lives in the mvdan/sh repo, the command is `shfmt`.
 shfmt = "3.14.1"
+
+# releases: https://github.com/rynkowsg/sosh/tags
+# changelog: https://github.com/rynkowsg/sosh/blob/main/CHANGELOG.md
+# Fetches the shell-gr helpers the scripts source, and packs the orb scripts
+# into src/scripts_generated/.
+sosh = {
+    version = "0.2.1",
+    url = "https://raw.githubusercontent.com/rynkowsg/sosh/v{{version}}/main/src/pl/rynkowski/sosh.cljc",
+    bin = "sosh",
+    depends = ["babashka"],
+}
 
 # releases: https://github.com/google/yamlfmt/releases
 yamlfmt = "0.21.0"
